@@ -23,91 +23,95 @@ import Hakyll.Core.Compiler.Internal
 import Hakyll.Core.Provider
 import System.FilePath.Posix
 
+--------------------------------------------------------------------------------
+-- Main
+--------------------------------------------------------------------------------
+
 main :: IO ()
 main = do
   Encoding.setLocaleEncoding Encoding.utf8
-
   ctx <- mkContext
+  hakyllWith
+    defaultConfiguration
+      { providerDirectory = "site"
+      }
+    do
+      --
 
-  let configuration =
-        defaultConfiguration
-          { providerDirectory = "site"
-          }
+      -- static files
 
-  hakyllWith configuration do
-    --
+      match "img/*" do
+        route idRoute
+        compile copyFileCompiler
 
-    -- copy files
+      match "css/*" do
+        route idRoute
+        compile compressCssCompiler
 
-    match "img/*" do
-      route idRoute
-      compile copyFileCompiler
+      match "js/*" do
+        route idRoute
+        compile copyFileCompiler
 
-    match "css/*" do
-      route idRoute
-      compile compressCssCompiler
+      match "fonts/*" do
+        route idRoute
+        compile copyFileCompiler
 
-    match "js/*" do
-      route idRoute
-      compile copyFileCompiler
+      match "*.pdf" do
+        route idRoute
+        compile copyFileCompiler
 
-    match "fonts/*" do
-      route idRoute
-      compile copyFileCompiler
+      -- templates
 
-    match "*.pdf" do
-      route idRoute
-      compile copyFileCompiler
+      match "templates/*" $
+        compile templateCompiler
 
-    -- templates
+      -- testimonials
 
-    match "templates/*" $
-      compile templateCompiler
+      match "testimonials/logos/*" do
+        route idRoute
+        compile copyFileCompiler
 
-    -- testimonials
+      match "testimonials/*.yaml" do
+        compile parseTestimonialCompiler
 
-    match "testimonials/logos/*" do
-      route idRoute
-      compile copyFileCompiler
+      create ["testimonials.json"] do
+        route idRoute
+        compile do
+          testimonials <- loadAll @Testimonial "testimonials/*.yaml"
+          item <- (makeItem . BL.unpack . encode . map itemBody) testimonials
+          _ <- saveSnapshot "_final" item
+          pure item
 
-    match "testimonials/*.yaml" do
-      compile parseTestimonialCompiler
+      -- index
 
-    create ["testimonials.json"] do
-      route idRoute
-      compile do
-        testimonials <- loadAll @Testimonial "testimonials/*.yaml"
-        item <- (makeItem . BL.unpack . encode . map itemBody) testimonials
-        saveSnapshot "_final" item & void
-        pure item
-      return ()
+      match "index.html" do
+        route idRoute
+        compile do
+          testimonials <- loadAll @Testimonial "testimonials/*.yaml"
+          let indexCtx =
+                mconcat
+                  [ listField "testimonials" testimonialContext (pure testimonials),
+                    ctx
+                  ]
+          defCompiler indexCtx
 
-    -- index
+      -- markdown
 
-    match "index.html" do
-      route idRoute
-      compile do
-        testimonials <- loadAll @Testimonial "testimonials/*.yaml"
-        defCompiler $
-          ctx
-            & mappend (listField "testimonials" testimonialContext (pure testimonials))
-      return ()
+      match ("**/*.markdown" .||. "*.markdown") do
+        route cleanRoute
+        compile $ mdCompiler ctx
 
-    -- other pages
+      -- redirect
 
-    match ("**/*.markdown" .||. "*.markdown") do
-      route cleanRoute
-      compile $ mdCompiler ctx
+      version "redirects" $
+        createRedirects
+          [ ("humor/index.html", "https://wiki.haskell.org/Humor"),
+            ("hat/index.html", "https://wiki.haskell.org/Hat"),
+            ("development/views.html", "http://web.archive.org/web/20040107202217/http://haskell.org/development/views.html")
+          ]
 
-    version "redirects" $
-      createRedirects
-        [ ("humor/index.html", "https://wiki.haskell.org/Humor"),
-          ("hat/index.html", "https://wiki.haskell.org/Hat"),
-          ("development/views.html", "http://web.archive.org/web/20040107202217/http://haskell.org/development/views.html")
-        ]
-
-    --
-    pure ()
+      --
+      pure ()
 
 mdCompiler :: Context String -> Compiler (Item String)
 mdCompiler ctx =
