@@ -34,7 +34,7 @@ rules ctx = do
     route idRoute
     compile copyFileCompiler
 
-  match "fonts/*" do
+  match "font/*" do
     route idRoute
     compile copyFileCompiler
 
@@ -44,22 +44,22 @@ rules ctx = do
 
   -- templates
 
-  match "templates/*" $
+  match "template/*" $
     compile templateCompiler
 
   -- testimonials
 
-  match "testimonials/logos/*" do
+  match "testimonial/logos/*" do
     route idRoute
     compile copyFileCompiler
 
-  match "testimonials/*.yaml" do
+  match "testimonial/*.yaml" do
     compile Testimonial.compileTestimonial
 
   create ["testimonials.json"] do
     route idRoute
     compile do
-      testimonials <- loadAll @Testimonial.Testimonial "testimonials/*.yaml"
+      testimonials <- loadAll @Testimonial.Testimonial "testimonial/*.yaml"
       item <- (makeItem . BL.unpack . encode . map itemBody) testimonials
       _ <- saveSnapshot "_final" item
       pure item
@@ -69,7 +69,7 @@ rules ctx = do
   match "index.html" do
     route idRoute
     compile do
-      testimonials <- loadAll @Testimonial.Testimonial "testimonials/*.yaml"
+      testimonials <- loadAll @Testimonial.Testimonial "testimonial/*.yaml"
       let indexCtx =
             mconcat
               [ listField "testimonials" Testimonial.context (pure testimonials),
@@ -99,14 +99,14 @@ compileMarkdown :: Context String -> Compiler (Item String)
 compileMarkdown ctx =
   pandocCompiler
     >>= applyAsTemplate ctx
-    >>= loadAndApplyTemplate "templates/default.html" ctx
+    >>= loadAndApplyTemplate "template/default.html" ctx
     >>= relativizeUrls
 
 compileDefault :: Context String -> Compiler (Item String)
 compileDefault ctx =
   getResourceBody
     >>= applyAsTemplate ctx
-    >>= loadAndApplyTemplate "templates/default.html" ctx
+    >>= loadAndApplyTemplate "template/default.html" ctx
     >>= relativizeUrls
 
 createContext :: IO (Context String)
