@@ -73,11 +73,12 @@ rules ctx = do
       let indexCtx =
             mconcat
               [ listField "testimonials" Testimonial.context (pure testimonials),
+                boolField "isHome" (pure True),
                 ctx
               ]
       compileDefault indexCtx
 
-  -- markdown
+  -- pages
 
   match "*.md" do
     route cleanRoute
