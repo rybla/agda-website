@@ -1,87 +1,20 @@
 <!DOCTYPE HTML>
 <html lang="en">
 
-  <head>
-
-    <title>$title$</title>
-    <meta charset="utf-8">
-    <meta content="IE edge" http-equiv="X-UA-Compatible">
-    <meta content="width=device-width, initial-scale=1" name="viewport">
-    <meta content="agda,functional,programming language,dependent type theory,proof assistant," name="keywords">
-    <meta content="The Agda programming language home page." name="description">
-    <link href="/img/favicon.ico" rel="shortcut icon">
-    <link rel="stylesheet" href="/css/fonts.css">
-    <link rel="stylesheet" href="/css/hl.css">
-    <script src="/js/uwu.js"></script>
-
-  </head>
+  ${ head.html() }
   
   <body class="page page-$page$">
-    
-    <nav class="navbar"><div class="navbar-inner">
-      <div class="navbar-header">
-        <button data-toggle="collapse"
-                data-target="#haskell-menu" 
-                class="navbar-toggle collapsed"
-        >
-            <span class="sr-only"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-        </button>
-        $if(isHome)$ $else$
-        <a href="/" class="navbar-brand"><span class="logo"><img src="/img/haskell-logo.svg" alt="Homepage"></span></a>
-        $endif$
-      </div>
-      <div id="haskell-menu" class="collapse navbar-collapse">
-        <ul class="nav navbar-nav navbar-right">
-          <li $if(isGetStarted)$    class="active" $endif$ ><a href="/get-started/">Get started</a></li>
-          <li $if(isDownloads)$     class="active" $endif$ ><a href="/downloads/">Downloads</a></li>
-          <li                                              ><a href="https://play.haskell.org">Playground</a></li>
-          <li $if(isCommunity)$     class="active" $endif$ ><a href="/community/">Community</a></li>
-          <li $if(isDocumentation)$ class="active" $endif$ ><a href="/documentation/">Documentation</a></li>
-          <li $if(isSecurity)$      class="active" $endif$ ><a href="/security/">Security</a></li>
-          <li $if(isDonations)$     class="active" $endif$ ><a href="/donations/">Donate</a></li>
-          <li><a href="https://blog.haskell.org">Blog</a></li>
-        </ul>
-      </div>
 
-    </div></nav>
+    ${ navbar.html() }
     
     <div class="main">
-
-      $if(isHome)$ $else$
-      <div class="container">
-        <div class="row">
-          <div class="span12 col-sm-12">
-      $endif$
-      
       $body$
-      
-      $if(isHome)$ $else$
-          </div>
-        </div>
-      </div>
-      $endif$
-     
     </div>
 
-    <div class="footer">
-      <div class="footer-item">
-        <span class="item">© 2014–$year$ haskell.org</span>
-      </div>
-      <br>
-      <div class="footer-item">
-        <span class="item">Got changes to contribute to the site? </span><a href="https://github.com/haskell-infra/www.haskell.org/">Fork or comment on GitHub</a>
-      </div>
-    </div>
+    ${ footer.html() }
     
-    <script src="/js/jquery.js"></script>
-    <script src="/js/bootstrap.min.js"></script>
-    <script src="/js/home.js"></script>
-    <script src="/js/jquery.console.js"></script>
-    <script src="/js/tryhaskell.js"></script>
-    <script src="/js/tryhaskell.pages.js"></script>
+    ${ scripts.html() }
+    
     <img style="position: absolute;" class="invisible" referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=7342a8f5-ceb0-403f-9ac8-72a94963320d" />
 
   </body>

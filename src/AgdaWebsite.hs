@@ -79,7 +79,7 @@ rules ctx = do
 
   -- markdown
 
-  match ("**/*.markdown" .||. "*.markdown") do
+  match "*.md" do
     route cleanRoute
     compile $ compileMarkdown ctx
 
