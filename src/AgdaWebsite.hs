@@ -4,7 +4,7 @@
 
 module AgdaWebsite
   ( rules,
-    mkContext,
+    createContext,
   )
 where
 
@@ -54,7 +54,7 @@ rules ctx = do
     compile copyFileCompiler
 
   match "testimonials/*.yaml" do
-    compile Testimonial.compiler
+    compile Testimonial.compileTestimonial
 
   create ["testimonials.json"] do
     route idRoute
@@ -75,13 +75,13 @@ rules ctx = do
               [ listField "testimonials" Testimonial.context (pure testimonials),
                 ctx
               ]
-      defCompiler indexCtx
+      compileDefault indexCtx
 
   -- markdown
 
   match ("**/*.markdown" .||. "*.markdown") do
     route cleanRoute
-    compile $ mdCompiler ctx
+    compile $ compileMarkdown ctx
 
   -- redirect
 
@@ -95,22 +95,22 @@ rules ctx = do
   --
   pure ()
 
-mdCompiler :: Context String -> Compiler (Item String)
-mdCompiler ctx =
+compileMarkdown :: Context String -> Compiler (Item String)
+compileMarkdown ctx =
   pandocCompiler
     >>= applyAsTemplate ctx
     >>= loadAndApplyTemplate "templates/default.html" ctx
     >>= relativizeUrls
 
-defCompiler :: Context String -> Compiler (Item String)
-defCompiler ctx =
+compileDefault :: Context String -> Compiler (Item String)
+compileDefault ctx =
   getResourceBody
     >>= applyAsTemplate ctx
     >>= loadAndApplyTemplate "templates/default.html" ctx
     >>= relativizeUrls
 
-mkContext :: IO (Context String)
-mkContext = do
+createContext :: IO (Context String)
+createContext = do
   (year, _, _) <- toGregorian . utctDay <$> getCurrentTime
   return $
     constField "year" (show year)

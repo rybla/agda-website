@@ -6,7 +6,7 @@
 module AgdaWebsite.Testimonial
   ( Testimonial,
     context,
-    compiler,
+    compileTestimonial,
   )
 where
 
@@ -60,8 +60,8 @@ context =
       field "companyURL" (pure . companyURL . itemBody)
     ]
 
-compiler :: Compiler (Item Testimonial)
-compiler = do
+compileTestimonial :: Compiler (Item Testimonial)
+compileTestimonial = do
   identifier <- getUnderlying
   provider <- compilerProvider <$> compilerAsk
   body <- unsafeCompiler $ BL.readFile (resourceFilePath provider identifier)

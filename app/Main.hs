@@ -11,7 +11,7 @@ import Hakyll
 main :: IO ()
 main = do
   Encoding.setLocaleEncoding Encoding.utf8
-  ctx <- AgdaWebsite.mkContext
+  ctx <- AgdaWebsite.createContext
   hakyllWith
     defaultConfiguration
       { providerDirectory = "site"
