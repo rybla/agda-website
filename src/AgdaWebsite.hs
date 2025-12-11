@@ -47,6 +47,9 @@ rules ctx = do
   match "template/*" $
     compile templateCompiler
 
+  match "example/*" $
+    compile templateCompiler
+
   -- testimonials
 
   match "testimonial/logos/*" do
@@ -76,7 +79,7 @@ rules ctx = do
                 boolField "isHome" (pure True),
                 ctx
               ]
-      compileDefault indexCtx
+      compileHtml indexCtx
 
   -- pages
 
@@ -103,8 +106,8 @@ compileMarkdown ctx =
     >>= loadAndApplyTemplate "template/default.html" ctx
     >>= relativizeUrls
 
-compileDefault :: Context String -> Compiler (Item String)
-compileDefault ctx =
+compileHtml :: Context String -> Compiler (Item String)
+compileHtml ctx =
   getResourceBody
     >>= applyAsTemplate ctx
     >>= loadAndApplyTemplate "template/default.html" ctx

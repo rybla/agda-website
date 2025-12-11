@@ -1,19 +1,19 @@
 <!DOCTYPE HTML>
 <html lang="en">
 
-  ${ head.html() }
+  $partial("template/head.html")$
   
   <body class="page page-$page$">
 
-    ${ navbar.html() }
+    $partial("template/navbar.html")$
     
     <div class="main">
       $body$
     </div>
 
-    ${ footer.html() }
+    $partial("template/footer.html")$
     
-    ${ scripts.html() }
+    $partial("template/scripts.html")$
     
     <img style="position: absolute;" class="invisible" referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=7342a8f5-ceb0-403f-9ac8-72a94963320d" />
 
