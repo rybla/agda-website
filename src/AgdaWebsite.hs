@@ -22,6 +22,9 @@ rules ctx = do
 
   -- static files
 
+  match "partial/*.md" do
+    compile pandocCompiler
+
   match "img/*" do
     route idRoute
     compile copyFileCompiler
@@ -76,6 +79,8 @@ rules ctx = do
       let indexCtx =
             mconcat
               [ listField "testimonials" Testimonial.context (pure testimonials),
+                field "introduction" (\_ -> loadBody "partial/introduction.md"),
+                field "miscellaneous" (\_ -> loadBody "partial/miscellaneous.md"),
                 boolField "isHome" (pure True),
                 ctx
               ]
