@@ -1,0 +1,13 @@
+.navbar-toggle {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .navbar-toggle {
+        display: block;
+    }
+
+    .navbar-menu.collapsed {
+        display: none;
+    }
+}

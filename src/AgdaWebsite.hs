@@ -120,20 +120,21 @@ compileHtml ctx =
 
 createContext :: IO (Context String)
 createContext = do
-  (year, _, _) <- toGregorian . utctDay <$> getCurrentTime
-  return $
-    constField "year" (show year)
-      <> dropIndexHtml
-      <> defaultContext
+  (year, month, day) <- toGregorian . utctDay <$> getCurrentTime
+  return . mconcat $
+    [ constField "year" (show year),
+      constField "month" (show month),
+      constField "day" (show day),
+      mapContext
+        ( \url -> case splitFileName url of
+            (p, "index.html") -> takeDirectory p
+            _ -> url
+        )
+        (urlField "url"),
+      defaultContext
+    ]
 
 cleanRoute :: Routes
 cleanRoute =
   customRoute $
     (\(p, _) -> p </> "index" <.> "html") . splitExtension . toFilePath
-
-dropIndexHtml :: Context a
-dropIndexHtml = mapContext transform (urlField "url")
-  where
-    transform url = case splitFileName url of
-      (p, "index.html") -> takeDirectory p
-      _ -> url
