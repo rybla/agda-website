@@ -3,62 +3,101 @@ title: Agda Language Home
 page: home
 ---
 
-<div class="heading">
+<head>
 
-   <div class="heading-logo">
-      <img src="/logo.png"></img>
-   </div>   
+   $partial("template/default-meta.html")$
 
-   <div class="heading-example">
-      <code class="codeblock agda">
-         <pre>$partial("example/associativity.txt")$</pre>
-      </code>
+   <link rel="stylesheet" href="/css/navbar.css">
+   <link rel="stylesheet" href="/css/sidebar.css">
+
+   <script src="/js/navbar.js"></script>
+   <script src="/js/uwu.js"></script>
+
+   <style>
+      .page {
+         margin-left: var(--sidebar-width);
+      }
+
+      .heading-logo-img {
+         width: 100%;
+      }
+   </style>
+
+</head>
+
+<body>
+
+   $partial("template/sidebar.html")$
+
+   <div class="page page-$page$">
+
+      <div class="main">
+
+         <div class="heading">
+
+            <div class="heading-logo">
+               <img class="heading-logo-img" src="img/agda-large.svg"></img>
+            </div>
+
+            <div class="heading-example">
+               $associativity$
+            </div>
+
+            <div class="heading-link-big">
+               <a href="/get-started/">Get started</a>
+            </div>
+
+         </div>
+
+         <div class="intro">
+
+            $introduction$
+
+         </div>
+
+         <div class="examples">
+
+            <h2>Examples</h2>
+
+            <p>
+               TODO: examples
+            </p>
+
+         </div>
+
+         <div class="testimonials">
+
+            <h2>Testimonials</h2>
+
+            <p>
+               TODO: testimonials
+            </p>
+
+         </div>
+
+         <div class="sponsors">
+            <h2>Sponsors</h2>
+
+            <p>
+               TODO: sponsors
+            </p>
+
+         </div>
+
+         <div class="miscellaneous">
+
+            $miscellaneous$
+
+         </div>
+
+      </div>
+
+      $partial("template/default-footer.html")$
+
+      <img style="position: absolute;" class="invisible"
+         referrerpolicy="no-referrer-when-downgrade"
+         src="https://static.scarf.sh/a.png?x-pxid=7342a8f5-ceb0-403f-9ac8-72a94963320d" />
+
    </div>
 
-   <div class="heading-link-big">
-      <a href="/get-started/">Get started</a>
-   </div>
-
-</div>
-
-<div class="intro">
-
-   $introduction$
-
-</div>
-
-<div class="videos">
-
-   <h2>Videos</h2>
-
-   <p>
-      TODO: videos
-   </p>
-
-</div>
-
-<div class="testimonials">
-   
-   <h2>Testimonials</h2>
-   
-   <p>
-      TODO: testimonials
-   </p>
-
-</div>
-
-<div class="sponsors">
-   <h2>Sponsors</h2>
-   
-   <p>
-      TODO: sponsors
-   </p>
-
-</div>
-
-<div class="miscellaneous">
-
-   $miscellaneous$
-
-</div>
-
+</body>

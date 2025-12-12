@@ -1,3 +1,22 @@
+.navbar {
+    margin-left: var(--sidebar-width);
+
+    &>.inner {
+        display: flex;
+        flex-direction: row;
+        gap: 1em;
+    }
+}
+
+.navbar-head {}
+
+.navbar-menu {
+    display: flex;
+    flex-direction: row;
+    gap: 1em;
+}
+
+
 .navbar-toggle {
     display: none;
 }

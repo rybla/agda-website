@@ -9,12 +9,17 @@ module AgdaWebsite
 where
 
 import qualified AgdaWebsite.Testimonial as Testimonial
+import Control.Monad
 import Data.Aeson
 import qualified Data.ByteString.Lazy as BL
+import Data.Function
+import Data.Functor
 import Data.Time.Calendar
 import Data.Time.Clock
 import Hakyll
 import System.FilePath.Posix
+import Text.Pandoc
+import AgdaWebsite.Utility
 
 rules :: Context String -> Rules ()
 rules ctx = do
@@ -23,7 +28,17 @@ rules ctx = do
   -- static files
 
   match "partial/*.md" do
-    compile pandocCompiler
+    compile
+      ( pandocCompilerWith
+          defaultHakyllReaderOptions
+            { readerExtensions =
+                readerExtensions defaultHakyllReaderOptions
+                  & enableExtension Ext_smart
+            }
+          defaultHakyllWriterOptions
+            { writerHTMLMathMethod = MathJax ""
+            }
+      )
 
   match "img/*" do
     route idRoute
@@ -50,9 +65,6 @@ rules ctx = do
   match "template/*" $
     compile templateCompiler
 
-  match "example/*" $
-    compile templateCompiler
-
   -- testimonials
 
   match "testimonial/logos/*" do
@@ -67,7 +79,7 @@ rules ctx = do
     compile do
       testimonials <- loadAll @Testimonial.Testimonial "testimonial/*.yaml"
       item <- (makeItem . BL.unpack . encode . map itemBody) testimonials
-      _ <- saveSnapshot "_final" item
+      void $ saveSnapshot "_final" item
       pure item
 
   -- index
@@ -76,11 +88,21 @@ rules ctx = do
     route idRoute
     compile do
       testimonials <- loadAll @Testimonial.Testimonial "testimonial/*.yaml"
+      partials <- loadAll @String "partial/*.md"
+
+      -- partials <-
+
       let indexCtx =
             mconcat
               [ listField "testimonials" Testimonial.context (pure testimonials),
-                field "introduction" (\_ -> loadBody "partial/introduction.md"),
-                field "miscellaneous" (\_ -> loadBody "partial/miscellaneous.md"),
+                mconcat
+                  ( partials <&> \partial ->
+                      let baseName = partial & itemIdentifier & toFilePath & toBaseName
+                       in field baseName (\_ -> loadBody (partial & itemIdentifier))
+                  ),
+                -- field "introduction" (\_ -> loadBody "partial/introduction.md"),
+                -- field "miscellaneous" (\_ -> loadBody "partial/miscellaneous.md"),
+                -- field "example-associativity" (\_ -> loadBody "partial/associativity.md"),
                 boolField "isHome" (pure True),
                 ctx
               ]
@@ -120,7 +142,7 @@ compileHtml ctx =
 
 createContext :: IO (Context String)
 createContext = do
-  (year, month, day) <- toGregorian . utctDay <$> getCurrentTime
+  (year, month, day) <- toGregorian . utctDay <$> Data.Time.Clock.getCurrentTime
   return . mconcat $
     [ constField "year" (show year),
       constField "month" (show month),
