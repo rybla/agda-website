@@ -9,6 +9,7 @@ module AgdaWebsite
 where
 
 import qualified AgdaWebsite.Testimonial as Testimonial
+import AgdaWebsite.Utility
 import Control.Monad
 import Data.Aeson
 import qualified Data.ByteString.Lazy as BL
@@ -19,7 +20,6 @@ import Data.Time.Clock
 import Hakyll
 import System.FilePath.Posix
 import Text.Pandoc
-import AgdaWebsite.Utility
 
 rules :: Context String -> Rules ()
 rules ctx = do
@@ -40,6 +40,10 @@ rules ctx = do
             }
       )
 
+  match "example/html/*" do
+    route idRoute
+    compile copyFileCompiler
+
   match "img/*" do
     route idRoute
     compile copyFileCompiler
@@ -57,6 +61,10 @@ rules ctx = do
     compile copyFileCompiler
 
   match "*.pdf" do
+    route idRoute
+    compile copyFileCompiler
+
+  match "favicon.ico" do
     route idRoute
     compile copyFileCompiler
 

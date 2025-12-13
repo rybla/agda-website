@@ -1,5 +1,5 @@
 ---
-title: Agda Language Home
+title: Agda
 page: home
 ---
 
@@ -16,12 +16,121 @@ page: home
    <style>
       .page {
          margin-left: var(--sidebar-width);
+
+         display: flex;
+         flex-direction: column;
+
+         &>div {
+            width: 100%;
+         }
       }
 
-      .heading-logo-img {
-         width: 100%;
+      .main {
+         display: flex;
+         flex-direction: column;
       }
+
+      .section {
+         width: 100%;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+
+         &>.inner {
+            width: 100%;
+            max-width: var(--main-max-width);
+            padding: 1em;
+         }
+      }
+
+      .heading {
+         display: flex;
+         flex-direction: column;
+
+         &>.inner {
+            display: flex;
+            flex-direction: column;
+            gap: 1em;
+
+            &>.logo {
+               padding: 1em;
+
+               &>img {
+                  width: 100%;
+               }
+            }
+
+            &>.caption {
+               padding: 1em;
+               text-align: center;
+            }
+
+            &>.example {
+               width: 100%;
+
+               &>.display {
+                  max-height: 10em;
+                  width: 100%;
+               }
+            }
+
+            &>.big-links {
+               display: flex;
+               flex-direction: row;
+               gap: 1em;
+               justify-content: center;
+
+               &>.item {
+                  padding: 1em;
+                  background: var(--accent-background);
+                  color: var(--accent-color);
+               }
+            }
+         }
+      }
+
+      .examples,
+      .use_cases {
+         &>.inner {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5em;
+
+            &>.menu {
+               display: flex;
+               flex-direction: row;
+               gap: 0.5em;
+               flex-wrap: wrap;
+
+               &>.item.active {
+                  background: var(--accent-background);
+                  color: var(--accent-color);
+               }
+            }
+
+            &>.body {
+               display: flex;
+               flex-direction: column;
+               gap: 0.5em;
+
+               &>.description {}
+
+               &>.display {
+                  height: 15em;
+                  width: 100%;
+               }
+            }
+         }
+      }
+
+      .testimonials {}
+
+      .sponsors {}
+
+      .miscellaneous {}
    </style>
+
+   <script src="./js/index-examples.js"></script>
 
 </head>
 
@@ -29,74 +138,119 @@ page: home
 
    $partial("template/sidebar.html")$
 
-   <div class="page page-$page$">
+   <div class="page">
 
       <div class="main">
 
-         <div class="heading">
+         <div class="heading section">
+            <div class="inner">
+               <div class="logo">
+                  <img src="img/agda-large.svg"></img>
+               </div>
 
-            <div class="heading-logo">
-               <img class="heading-logo-img" src="img/agda-large.svg"></img>
+               <div class="caption">
+                  Agda is a dependently typed functional programming language
+                  and proof assistant
+               </div>
+
+               <div class="example">
+                  <iframe class="agda display"
+                     src="./example/html/Example.Associativity.html">
+                     <p>Your browser does not support iframes.</p>
+                  </iframe>
+               </div>
+
+
+               <div class="big-links">
+                  <a class="item" href="">Install</a>
+                  <a class="item" href="">Learn</a>
+               </div>
             </div>
+         </div>
 
-            <div class="heading-example">
-               $associativity$
+         <div class="introduction section">
+            <div class="inner">
+               $introduction$
             </div>
+         </div>
 
-            <div class="heading-link-big">
-               <a href="/get-started/">Get started</a>
+         <div class="use_cases section">
+            <div class="inner">
+               <h2>Use Cases</h2>
+               <div class="menu" id="use_cases-menu">
+                  <button class="item" data-key="type_theory_research" onclick="set_use_case(event)">Type Theory Research</button>
+                  <button class="item" data-key="synthetic_homotopy_theory" onclick="set_use_case(event)">Synthetic Homotopy Theory</button>
+                  <button class="item" data-key="blockchain" onclick="set_use_case(event)">Blockchain</button>
+               </div>
+               <div class="body" id="use_case-type_theory_research">
+                  <div class="name" id="use_case-name"></div>
+                  <div class="description" id="use_case-description"></div>
+               </div>
             </div>
-
          </div>
 
-         <div class="intro">
+         <div class="examples section">
+            <div class="inner">
+               <h2>Examples</h2>
+               <div class="menu" id="examples-menu"></div>
+               <div class="body" id="example-body">
+                  <div class="name" id="example-name">
+                  </div>
+                  <div class="description" id="example-description">
 
-            $introduction$
-
+                  </div>
+                  <iframe class="display agda" id="example-iframe" src="">
+                     <p>Your browser does not support iframes.</p>
+                  </iframe>
+               </div>
+            </div>
          </div>
 
-         <div class="examples">
 
-            <h2>Examples</h2>
-
-            <p>
-               TODO: examples
-            </p>
-
+         <div class="testimonials section">
+            <div class="inner">
+               <h2>Testimonials</h2>
+               <p>
+                  TODO: Commodo irure ut amet cupidatat elit adipisicing sunt
+                  elit ea adipisicing deserunt. Ullamco duis cupidatat consequat
+                  nulla culpa est occaecat Lorem velit Lorem quis exercitation
+                  commodo. Sunt exercitation commodo laboris consectetur. Aute
+                  eu exercitation ut cillum in amet magna ex. Consectetur labore
+                  deserunt aute proident qui aliquip minim dolore ut esse magna
+                  mollit sint Lorem. Laboris cillum aute deserunt anim ullamco
+                  occaecat consequat incididunt aute fugiat non eu aliquip
+                  incididunt.
+               </p>
+            </div>
          </div>
 
-         <div class="testimonials">
-
-            <h2>Testimonials</h2>
-
-            <p>
-               TODO: testimonials
-            </p>
-
+         <div class="sponsors section">
+            <div class="inner">
+               <h2>Sponsors</h2>
+               <p>
+                  TODO: Dolor mollit irure nostrud proident nostrud tempor sint
+                  deserunt laborum nisi id. Ad aliquip dolor esse quis in ex
+                  minim excepteur non. Pariatur pariatur laborum do dolore
+                  deserunt in dolor. Minim elit aliquip officia id aute
+                  consectetur cillum in et commodo mollit aliqua mollit
+                  excepteur.
+               </p>
+            </div>
          </div>
 
-         <div class="sponsors">
-            <h2>Sponsors</h2>
-
-            <p>
-               TODO: sponsors
-            </p>
-
-         </div>
-
-         <div class="miscellaneous">
-
-            $miscellaneous$
-
+         <div class="miscellaneous section">
+            <div class="inner">
+               $miscellaneous$
+            </div>
          </div>
 
       </div>
 
       $partial("template/default-footer.html")$
 
-      <img style="position: absolute;" class="invisible"
+      <!-- <img style="position: absolute;" class="invisible"
          referrerpolicy="no-referrer-when-downgrade"
-         src="https://static.scarf.sh/a.png?x-pxid=7342a8f5-ceb0-403f-9ac8-72a94963320d" />
+         src="https://static.scarf.sh/a.png?x-pxid=7342a8f5-ceb0-403f-9ac8-72a94963320d" /> -->
 
    </div>
 

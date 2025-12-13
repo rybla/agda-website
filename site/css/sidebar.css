@@ -4,7 +4,7 @@
     height: 100vh;
     width: var(--sidebar-width);
     padding: 0.5em;
-    background-color: color-mix(in srgb, transparent, black 10%);
+    background: var(--panel-background);
 
     display: flex;
     flex-direction: column;
