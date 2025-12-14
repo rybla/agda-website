@@ -15,6 +15,8 @@ import Data.Aeson
 import qualified Data.ByteString.Lazy as BL
 import Data.Function
 import Data.Functor
+import Data.List (stripPrefix)
+import Data.Maybe (isJust)
 import Data.Time.Calendar
 import Data.Time.Clock
 import Hakyll
@@ -82,23 +84,14 @@ rules ctx = do
   match "testimonial/*.yaml" do
     compile Testimonial.compileTestimonial
 
-  create ["testimonials.json"] do
-    route idRoute
-    compile do
-      testimonials <- loadAll @Testimonial.Testimonial "testimonial/*.yaml"
-      item <- (makeItem . BL.unpack . encode . map itemBody) testimonials
-      void $ saveSnapshot "_final" item
-      pure item
-
   -- index
 
   match "index.html" do
     route idRoute
     compile do
       testimonials <- loadAll @Testimonial.Testimonial "testimonial/*.yaml"
+      useCases <- loadAll @String "use_case/*.md"
       partials <- loadAll @String "partial/*.md"
-
-      -- partials <-
 
       let indexCtx =
             mconcat
@@ -108,10 +101,14 @@ rules ctx = do
                       let baseName = partial & itemIdentifier & toFilePath & toBaseName
                        in field baseName (\_ -> loadBody (partial & itemIdentifier))
                   ),
-                -- field "introduction" (\_ -> loadBody "partial/introduction.md"),
-                -- field "miscellaneous" (\_ -> loadBody "partial/miscellaneous.md"),
-                -- field "example-associativity" (\_ -> loadBody "partial/associativity.md"),
-                boolField "isHome" (pure True),
+                listField
+                  "use_cases"
+                  ( mconcat
+                      [ field "description" (pure . itemBody)
+                      ]
+                  )
+                  (pure useCases),
+                boolField "is_home" (pure True),
                 ctx
               ]
       compileHtml indexCtx

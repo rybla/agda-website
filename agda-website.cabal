@@ -27,6 +27,7 @@ library
   exposed-modules:
       AgdaWebsite
       AgdaWebsite.Testimonial
+      AgdaWebsite.UseCase
       AgdaWebsite.Utility
   other-modules:
       Paths_agda_website

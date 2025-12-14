@@ -182,10 +182,14 @@ page: home
                   <button class="item" data-key="synthetic_homotopy_theory" onclick="set_use_case(event)">Synthetic Homotopy Theory</button>
                   <button class="item" data-key="blockchain" onclick="set_use_case(event)">Blockchain</button>
                </div>
-               <div class="body" id="use_case-type_theory_research">
-                  <div class="name" id="use_case-name"></div>
-                  <div class="description" id="use_case-description"></div>
-               </div>
+
+               $for(use_cases)$
+                  <div class="body">
+                     <div>use_case</div>
+                     <div class="name">name</div>
+                     <div class="description">$description$</div>
+                  </div>
+               $endfor$
             </div>
          </div>
 
