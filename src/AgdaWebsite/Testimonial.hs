@@ -20,6 +20,7 @@ import Hakyll
 import Hakyll.Core.Compiler.Internal
 import Hakyll.Core.Provider
 
+-- | A testimonial.
 data Testimonial = Testimonial
   { companyName :: String,
     logoURL :: String,
@@ -60,6 +61,7 @@ context =
       field "companyURL" (pure . companyURL . itemBody)
     ]
 
+-- | Compile a testimonial.
 compileTestimonial :: Compiler (Item Testimonial)
 compileTestimonial = do
   identifier <- getUnderlying

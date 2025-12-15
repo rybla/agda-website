@@ -2,6 +2,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeApplications #-}
 
+{- HLINT ignore "Use const" -}
+
 module AgdaWebsite
   ( rules,
     createContext,
@@ -24,7 +26,7 @@ import System.FilePath.Posix
 import Text.Pandoc
 
 rules :: Context String -> Rules ()
-rules ctx = do
+rules rootCtx = do
   --
 
   -- static files
@@ -41,6 +43,34 @@ rules ctx = do
             { writerHTMLMathMethod = MathJax ""
             }
       )
+
+  match "example/*.md" do
+    route idRoute
+    compile do
+      pandocCompilerWith
+        defaultHakyllReaderOptions
+          { readerExtensions =
+              readerExtensions defaultHakyllReaderOptions
+                & enableExtension Ext_smart
+          }
+        defaultHakyllWriterOptions
+          { writerHTMLMathMethod = MathJax ""
+          }
+        >>= saveSnapshot "content"
+  
+  match "useCase/*.md" do
+    route idRoute
+    compile do
+      pandocCompilerWith
+        defaultHakyllReaderOptions
+          { readerExtensions =
+              readerExtensions defaultHakyllReaderOptions
+                & enableExtension Ext_smart
+          }
+        defaultHakyllWriterOptions
+          { writerHTMLMathMethod = MathJax ""
+          }
+        >>= saveSnapshot "content"
 
   match "example/html/*" do
     route idRoute
@@ -90,26 +120,34 @@ rules ctx = do
     route idRoute
     compile do
       testimonials <- loadAll @Testimonial.Testimonial "testimonial/*.yaml"
-      useCases <- loadAll @String "use_case/*.md"
       partials <- loadAll @String "partial/*.md"
+      examples <- loadAllSnapshots "example/*.md" "content"
+      useCases <- loadAllSnapshots "useCase/*.md" "content"
 
       let indexCtx =
             mconcat
               [ listField "testimonials" Testimonial.context (pure testimonials),
-                mconcat
-                  ( partials <&> \partial ->
-                      let baseName = partial & itemIdentifier & toFilePath & toBaseName
-                       in field baseName (\_ -> loadBody (partial & itemIdentifier))
-                  ),
+                partials & foldMap \partial ->
+                  let baseName = partial & itemIdentifier & toFilePath & toBaseName
+                   in field baseName (\_ -> loadBody $ partial & itemIdentifier),
                 listField
-                  "use_cases"
+                  "examples"
                   ( mconcat
-                      [ field "description" (pure . itemBody)
+                      [ field "key" \item -> pure $ item & itemIdentifier & toFilePath & toBaseName,
+                        defaultContext
                       ]
                   )
-                  (pure useCases),
-                boolField "is_home" (pure True),
-                ctx
+                  (return examples),
+                listField
+                  "useCases"
+                  ( mconcat
+                      [ field "key" \item -> pure $ item & itemIdentifier & toFilePath & toBaseName,
+                        defaultContext
+                      ]
+                  )
+                  (return useCases),
+                boolField "is_home" $ const True,
+                rootCtx
               ]
       compileHtml indexCtx
 
@@ -117,7 +155,7 @@ rules ctx = do
 
   match "*.md" do
     route cleanRoute
-    compile $ compileMarkdown ctx
+    compile $ compileMarkdown rootCtx
 
   -- redirect
 

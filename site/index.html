@@ -12,6 +12,8 @@ page: home
 
    <script src="/js/navbar.js"></script>
    <script src="/js/uwu.js"></script>
+   <script src="/js/index_examples.js"></script>
+   <script src="/js/index_useCases.js"></script>
 
    <style>
       .page {
@@ -90,7 +92,7 @@ page: home
       }
 
       .examples,
-      .use_cases {
+      .useCases {
          &>.inner {
             display: flex;
             flex-direction: column;
@@ -108,18 +110,27 @@ page: home
                }
             }
 
-            &>.body {
-               display: flex;
-               flex-direction: column;
-               gap: 0.5em;
+            &>.bodies {
+               &>.body {
+                  display: flex;
+                  flex-direction: column;
+                  gap: 0.5em;
 
-               &>.description {}
+                  display: none;
 
-               &>.display {
-                  height: 15em;
-                  width: 100%;
+                  &.active {
+                     display: block;
+                  }
+
+                  &>.description {}
+
+                  &>.display {
+                     height: 15em;
+                     width: 100%;
+                  }
                }
             }
+
          }
       }
 
@@ -129,8 +140,6 @@ page: home
 
       .miscellaneous {}
    </style>
-
-   <script src="./js/index-examples.js"></script>
 
 </head>
 
@@ -174,46 +183,53 @@ page: home
             </div>
          </div>
 
-         <div class="use_cases section">
+         <div class="useCases section">
             <div class="inner">
-               <h2>Use Cases</h2>
-               <div class="menu" id="use_cases-menu">
-                  <button class="item" data-key="type_theory_research" onclick="set_use_case(event)">Type Theory Research</button>
-                  <button class="item" data-key="synthetic_homotopy_theory" onclick="set_use_case(event)">Synthetic Homotopy Theory</button>
-                  <button class="item" data-key="blockchain" onclick="set_use_case(event)">Blockchain</button>
+               <h1>Use Cases</h1>
+               <div class="menu" id="useCases_menu">
+                  $for(useCases)$
+                  <button class="item" data-key="$key$"
+                     onclick="set_active_useCase(event)">$name$</button>
+                  $endfor$
                </div>
-
-               $for(use_cases)$
-                  <div class="body">
-                     <div>use_case</div>
-                     <div class="name">name</div>
-                     <div class="description">$description$</div>
+               <div class="bodies" id="useCases_bodies">
+                  $for(useCases)$
+                  <div class="body" data-key="$key$">
+                     <div class="name">$name$</div>
+                     <div class="description">$body$</div>
                   </div>
-               $endfor$
+                  $endfor$
+               </div>
             </div>
          </div>
 
          <div class="examples section">
             <div class="inner">
-               <h2>Examples</h2>
-               <div class="menu" id="examples-menu"></div>
-               <div class="body" id="example-body">
-                  <div class="name" id="example-name">
+               <h1>Examples</h1>
+               <div class="menu" id="examples_menu">
+                  $for(examples)$
+                  <button class="item" data-key="$key$"
+                     onclick="set_active_example(event)">$name$</button>
+                  $endfor$
+               </div>
+               <div class="bodies" id="examples_bodies">
+                  $for(examples)$
+                  <div class="body" data-key="$key$">
+                     <div class="name">$name$</div>
+                     <div class="description">$body$</div>
+                     <iframe class="display agda" id="example-iframe"
+                        src="$src$">
+                        <p>Your browser does not support iframes.</p>
+                     </iframe>
                   </div>
-                  <div class="description" id="example-description">
-
-                  </div>
-                  <iframe class="display agda" id="example-iframe" src="">
-                     <p>Your browser does not support iframes.</p>
-                  </iframe>
+                  $endfor$
                </div>
             </div>
          </div>
 
-
          <div class="testimonials section">
             <div class="inner">
-               <h2>Testimonials</h2>
+               <h1>Testimonials</h1>
                <p>
                   TODO: Commodo irure ut amet cupidatat elit adipisicing sunt
                   elit ea adipisicing deserunt. Ullamco duis cupidatat consequat
@@ -230,7 +246,7 @@ page: home
 
          <div class="sponsors section">
             <div class="inner">
-               <h2>Sponsors</h2>
+               <h1>Sponsors</h1>
                <p>
                   TODO: Dolor mollit irure nostrud proident nostrud tempor sint
                   deserunt laborum nisi id. Ad aliquip dolor esse quis in ex
